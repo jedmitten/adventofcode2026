@@ -40,5 +40,26 @@ def part1(input):
         total += score
     return total
 
+def make_max_order(input) -> list[str]:
+    out = []
+    seen = []
+    for c in "rvbgyo":
+        for i in range(len(input)):
+            if input[i] == c and i not in seen:
+                out.append(input[i])
+                seen.append(i)
+    return "".join(out)
+
+def part2(input):
+    # now order so that each step is the max value
+    # starting at r ,the max distance is r
+    reordered = make_max_order(input)
+    scores = assign_score(reordered)
+    total = 0
+    for _, _, _, score in scores:
+        total += score
+    return total
+
 if __name__ == "__main__":
     print(f"part1: {part1(read_input())}")
+    print(f"part2: {part2(read_input())}")

@@ -21,3 +21,9 @@ def test_part1():
     assert solve.part1(INPUT[1]) == 11
     assert solve.part1(INPUT[2]) == 30
     assert solve.part1(INPUT[3]) == 35
+
+def test_make_max_order():
+    assert solve.make_max_order("rybryb") == "rrbbyy"
+
+def test_part2():
+    assert solve.part2("rybryb") == 32
